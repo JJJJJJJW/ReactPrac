@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>React Basics Practice</title>
+    </head>
+    <body>
+    
+    <div class="main-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script type="text/babel">
+        const button = <button>Good Job!</button>;
+        const namePara = <p>My name is Ace</p>;
+
+        const socks = <p>Cotton socks</p>;
+        const price = <p>Price: $10</p>;
+        const addButton = <button>Add to cart</button>;
+
+        const prodCost = 10+(8*2);
+        const costPara = <p>Product Cost: ${prodCost}</p>;
+        const shipCost = 5;
+        const totalCost = shipCost+prodCost;
+        
+        const div = (
+            <div>
+                {socks}
+                {price}
+                {addButton}
+
+                {costPara}
+                <p>Shipping cost: ${shipCost}</p>
+                <p>Total cost: ${totalCost}</p>
+                <button>Place your order</button>
+
+                <p>Today is {dayjs().format('MMMM D')}</p>
+                <p>Current time {dayjs().format('HH:mm:ss')}</p>
+
+            </div>
+
+        );
+
+        const container = document.querySelector('.main-container');
+        const root = ReactDOM.createRoot(container);
+        root.render(div);
+
+        setInterval(()=>{
+            const clockPara = <p>Current time {dayjs().format('HH:mm:ss')}</p>;
+            root.render(clockPara);
+        },1000);
+        
+        
+    </script>
+
+    </body>
+</html>
