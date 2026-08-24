@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Props Practice</title>
+    </head>
+    <body>
+    
+    <div class="main-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+        /* function LoginForm() {
+            return (
+                <>
+                    <div>
+                        <input placeholder="Email" />
+                    </div>
+                    <div>
+                        <input type="password" placeholder="Password" />
+                    </div>
+                    <button>Login</button>
+                    <button>Sign Up</button>
+                </>
+            );
+        }
+
+        function App() {
+            return (
+                <>
+                    <p>Hello, welcome to my website!</p>
+                    <LoginForm />
+                </>
+            );
+        }
+
+        const container = document.querySelector('.main-container');
+        ReactDOM.createRoot(container).render(<App />); */
+
+        function ProductDetails({ itemName, price, discountedPrice, imageSrc }) {
+            return (
+                <div>
+                    <img src={imageSrc} width="100" />
+
+                    <p>{itemName}</p>
+                    
+                    {!discountedPrice ? (
+                        <p>Price: ${price}</p>
+                    ):(
+                        <>
+                            <p><del>Price: ${price}</del></p>
+                            <p>Discount price: ${discountedPrice}</p>
+                        </>
+                    )}
+
+                    <button>Add to cart</button>
+                </div>
+            );
+        }
+
+        function App() {
+            return (
+                <>
+                    <ProductDetails 
+                        itemName="Cotton socks" 
+                        price="10.90" 
+                        discountedPrice="5.45"
+                        imageSrc="cotton-socks.png"
+                    />
+                    <ProductDetails 
+                        itemName="Tennis ball" 
+                        price="6.00" 
+                        imageSrc="tennis-balls.png"
+                    />
+                    <ProductDetails 
+                        itemName="Plain T-Shirt" 
+                        price="7.99" 
+                        imageSrc="plain-t-shirt.png"
+                    />
+                </>
+            );
+        }
+
+        const container = document.querySelector('.main-container');
+        ReactDOM.createRoot(container).render(<App />);
+
+    </script>
+
+    </body>
+</html>

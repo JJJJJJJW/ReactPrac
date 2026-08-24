@@ -55,26 +55,47 @@
         );
       }
 
+      function ChatMessages() {
+        
+        const chatMessages = [{
+          message: 'hello Chatbot',
+          sender: 'user',
+          id: '1'
+        },{
+          message: 'Hello! How can I help you?',
+          sender: 'robot',
+          id: '2'
+        },{
+          message: 'Get me todays date',
+          sender: 'user',
+          id: '3'
+        },{
+          message: 'Today is August 23',
+          sender: 'robot',
+          id: '4'
+        }];
+
+        return (
+          <>
+            {chatMessages.map((chatMessage) => {
+              return (
+                <ChatMessage 
+                  message={chatMessage.message}
+                  sender={chatMessage.sender}
+                  key={chatMessage.id}
+                />
+              );
+            })}
+          </>
+        );
+      }
+
       function App() {
+
         return (
           <>
             <ChatInput />
-            <ChatMessage 
-              message="Hello Chatbot" 
-              sender="user" 
-            />
-            <ChatMessage 
-              message="Hello! How can I help you?" 
-              sender="robot" 
-            />
-            <ChatMessage 
-              message="Get me todays date" 
-              sender="user" 
-            />
-            <ChatMessage 
-              message="Today is August 23" 
-              sender="robot" 
-            />
+            <ChatMessages />
           </>
         );
       }
